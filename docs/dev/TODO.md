@@ -4,6 +4,25 @@ Owner: maintainers of unfinished release and operational work. Keep this file li
 
 ## P1
 
+### Task: Make the hosted evidence demo interactive without a provider dependency
+
+What: extend the existing hosted saved-package route into a small, interactive mission replay, using a deterministic, refreshed set of public-release-cleared sample packages. Keep the existing three candidate/review/abstain cases as controls. This is a demo enhancement, not a new live satellite service.
+
+Why: visitors should be able to select an evidence packet, step through scan, retention and ground review, inspect the before/after imagery and compare raw-versus-retained payload, then inspect or download the compact proof. The demo should remain usable on a static HTTPS origin even when model initialization, network access or local storage fails.
+
+Where: `source/frontend/public/demo-packages/index.json`, its referenced assets, `docs/dev/SEEDED_DATA_REGISTRY.md`, the existing hosted route, and `docs/user/HOSTED_DEMO.md`. Reuse the existing package validator, replay evidence and hosted test path. Do not duplicate the full application or introduce a new server.
+
+How/When:
+- First inventory the current hosted build and its existing interactions. Add only missing actions. Reuse cached, source-backed assets wherever possible; refresh a small curated set only when review freshness or a distinct scenario warrants it. Bind each release package to an observation date/window, source, permission/attribution, exact asset hashes and a scoring basis. Clearly label real saved observations, synthetic examples and candidate/abstain outcomes. Newer does not mean live.
+- Keep the model-free default functional. Use the existing opt-in Wllama/llama.cpp-based text reasoning route and pinned browser model only after the separate redistribution/attribution gate below is satisfied. Keep model download explicit, show progress/cancel/error, and retain a model-free replay fallback. Text-packet reasoning must not be described as image-conditioned inference.
+- No free API dependency for the default demo. A separately reviewed optional data refresh source may be evaluated for licensing, reproducibility, rate limits and CORS; cache and validate any approved output before publication. Never embed API keys, auto-fetch live imagery on visitor load, or silently change the frozen observation set.
+- Publish only reviewed product files, public documentation and release-cleared sample assets. Exclude local development/workflow manifests, private data, credentials and machine-specific state from the branch and deployed artifact. Inspect the exact proposed diff and built static file inventory before deployment.
+- Use an offline, bounded implementation and test pass first. No new model training, model promotion, model download, provider request or public deployment is authorized by this task description.
+
+Done when: one real saved-package replay completes on a static preview with clear source dates, review/abstain semantics, visible packet retention, reproducible proof and no backend request. A freshly seeded package passes the existing provenance/asset validation; malformed or missing assets fail visibly. Model-disabled, network-unavailable and unsupported-browser states preserve replay. Only claim the optional browser model or iOS execution after their existing separate gates pass.
+
+Verification: frozen existing package regressions, model-free Pages artifact and project-path smoke, offline replay and controlled network checks, narrow viewport and keyboard accessibility, negative package/asset controls and scoped publication diff. Record initial bytes transferred, time to first usable replay, proof equality for same seed, and model initialization/inference separately when authorized. Retain failure evidence; do not rerun the old proof unless its inputs changed.
+
 ### Task: Approve the public browser-model handoff
 
 What: resolve derivative GGUF redistribution, upstream terms, attribution, pinned revision, and displayed model metadata.
